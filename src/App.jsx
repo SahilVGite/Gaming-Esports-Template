@@ -1,37 +1,24 @@
-import { useRef } from 'react'
-import { gsap } from 'gsap'
-import { useGSAP } from '@gsap/react'
-
-gsap.registerPlugin(useGSAP)
+import { BrowserRouter, Route, Routes } from 'react-router'
+import Layout from './components/Layout.jsx'
+import Arena from './pages/Arena.jsx'
+import Games from './pages/Games.jsx'
+import Home from './pages/Home.jsx'
+import NotFound from './pages/NotFound.jsx'
+import Roster from './pages/Roster.jsx'
 
 function App() {
-  const container = useRef(null)
-
-  useGSAP(
-    () => {
-      gsap.from('.reveal', {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: 'power3.out',
-      })
-    },
-    { scope: container },
-  )
-
   return (
-    <main
-      ref={container}
-      className="flex min-h-svh flex-col items-center justify-center gap-4 bg-neutral-950 px-6 text-center text-white"
-    >
-      <h1 className="reveal text-4xl font-bold uppercase tracking-tight sm:text-6xl">
-        Gaming Esports Template
-      </h1>
-      <p className="reveal text-lg text-neutral-400">
-        React, Tailwind CSS and GSAP are ready.
-      </p>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="games" element={<Games />} />
+          <Route path="roster" element={<Roster />} />
+          <Route path="arena" element={<Arena />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

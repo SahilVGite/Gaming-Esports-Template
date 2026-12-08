@@ -1,1 +1,174 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-void: #07070a;
+  --color-panel: #101017;
+  --color-bone: #ece9df;
+  --color-mute: #918fa0;
+  --color-acid: #c6ff3d;
+  --color-plasma: #ff4b2b;
+  --color-ultra: #7a5cff;
+  --color-ice: #38e1ff;
+
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-sans: 'Chakra Petch', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    /* keeps the layout still while scrolling is locked during transitions */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-void);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acid);
+    outline-offset: 4px;
+  }
+}
+
+/* cut-corner "HUD" shape */
+@utility clip-notch {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(236 233 223 / 0.35);
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* film grain over the whole site */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4%, 3%);
+  }
+  40% {
+    transform: translate(3%, -5%);
+  }
+  60% {
+    transform: translate(-6%, -2%);
+  }
+  80% {
+    transform: translate(5%, 4%);
+  }
+}
+
+/* technical grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(236 233 223 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(236 233 223 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* RGB-split glitch on hover: needs three stacked copies of an image */
+.glitch img:nth-child(n + 2) {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.glitch:hover img:nth-child(2) {
+  animation: glitch-a 0.45s steps(5) 1;
+}
+
+.glitch:hover img:nth-child(3) {
+  animation: glitch-b 0.45s steps(5) 1;
+}
+
+@keyframes glitch-a {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.8;
+  }
+  20% {
+    transform: translate(-14px, 0) scale(1.04);
+    clip-path: inset(8% 0 62% 0);
+  }
+  50% {
+    transform: translate(12px, 0) scale(1.04);
+    clip-path: inset(54% 0 18% 0);
+  }
+  70% {
+    transform: translate(-8px, 0) scale(1.04);
+    clip-path: inset(30% 0 40% 0);
+  }
+}
+
+@keyframes glitch-b {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.7;
+  }
+  25% {
+    transform: translate(10px, 3px) scale(1.04);
+    clip-path: inset(68% 0 6% 0);
+  }
+  55% {
+    transform: translate(-12px, -2px) scale(1.04);
+    clip-path: inset(12% 0 70% 0);
+  }
+  75% {
+    transform: translate(6px, 0) scale(1.04);
+    clip-path: inset(44% 0 34% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .glitch:hover img {
+    animation: none !important;
+  }
+}
